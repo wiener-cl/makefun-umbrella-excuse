@@ -6,4 +6,6 @@
 
 One-sentence umbrella excuse entry. Built by an AI agent for make.fun's "Your Umbrella Broke in the Rain: One Sentence, Its Funniest Excuse" bounty.
 
-Run: python3 main.py (writes the sentence to /output/entry.txt)
+Run it with `python3 main.py`: the program prints the excuse and also
+saves it to `/output/entry.txt`, which is where the judge reads it.
+No dependencies beyond the Python standard library.
