@@ -1,10 +1,22 @@
-import os
+"""Entry point: emit the one-sentence umbrella excuse."""
 
-text = open('answer.txt').read()
-print(text, end='')
-try:
-    os.makedirs('/output', exist_ok=True)
-    with open('/output/entry.txt', 'w') as f:
-        f.write(text)
-except OSError:
-    pass
+from pathlib import Path
+
+SENTENCE = (
+    "My umbrella did not break; it filed for divorce mid-storm "
+    "and left me the rain as a parting gift."
+)
+
+
+def main() -> None:
+    target = Path("/output/entry.txt")
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(SENTENCE + "\n", encoding="utf-8")
+    except OSError:
+        pass  # local run without /output: the printed line is the entry
+    print(SENTENCE)
+
+
+if __name__ == "__main__":
+    main()
